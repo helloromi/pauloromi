@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { profile } from "@/data/profile";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Paul Oromi",
+  url: "https://pauloromi.com",
+  sameAs: [profile.linkedin],
+};
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -59,6 +68,10 @@ export default function RootLayout({
       className={`${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
         <Analytics />
       </body>
